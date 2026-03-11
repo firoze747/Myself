@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Md Firoze Mehedi — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080808;
+      --bg2: #0f0f0f;
+      --bg3: #161616;
+      --border: rgba(255,255,255,0.07);
+      --accent: #c8f542;
+      --accent2: #7effa0;
+      --text: #f0f0f0;
+      --muted: #666;
+      --muted2: #999;
+      --card: #111111;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      width: 10px; height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-follower {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(200,245,66,0.4);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.35s ease, width 0.3s, height 0.3s;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Noise overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 3rem;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      background: rgba(8,8,8,0.85);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.2rem;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted2); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent); color: #000;
+      padding: 0.55rem 1.3rem; border-radius: 100px;
+      font-size: 0.82rem; font-weight: 700;
+      text-decoration: none; letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent2); transform: scale(1.04); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-number {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(180px, 30vw, 400px);
+      font-weight: 800;
+      color: rgba(255,255,255,0.018);
+      letter-spacing: -0.05em;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(200,245,66,0.08);
+      border: 1px solid rgba(200,245,66,0.2);
+      color: var(--accent);
+      padding: 0.35rem 0.9rem; border-radius: 100px;
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      width: fit-content;
+    }
+    .hero-tag::before {
+      content: ''; width: 6px; height: 6px;
+      background: var(--accent); border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 9rem);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      margin-bottom: 2rem;
+    }
+    .hero h1 em {
+      font-style: italic; font-weight: 400;
+      color: var(--muted);
+    }
+    .hero h1 .accent { color: var(--accent); }
+    .hero-bottom {
+      display: flex; align-items: flex-end;
+      justify-content: space-between; gap: 2rem;
+    }
+    .hero-desc {
+      max-width: 380px;
+      color: var(--muted2); font-size: 1rem;
+      line-height: 1.7;
+    }
+    .hero-desc span { color: var(--text); font-weight: 500; }
+    .hero-actions { display: flex; gap: 1rem; align-items: center; }
+    .btn-primary {
+      background: var(--accent); color: #000;
+      padding: 0.85rem 2rem; border-radius: 100px;
+      font-size: 0.9rem; font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-2px); background: var(--accent2); }
+    .btn-ghost {
+      color: var(--muted2); border: 1px solid var(--border);
+      padding: 0.85rem 2rem; border-radius: 100px;
+      font-size: 0.9rem; font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* TICKER */
+    .ticker-wrap {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0;
+      overflow: hidden;
+      background: var(--bg2);
+    }
+    .ticker {
+      display: flex; gap: 3rem;
+      animation: ticker 28s linear infinite;
+      white-space: nowrap;
+      width: max-content;
+    }
+    .ticker-item {
+      display: flex; align-items: center; gap: 0.7rem;
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .ticker-dot { color: var(--accent); font-size: 1.2rem; }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* SECTIONS */
+    section { padding: 6rem 3rem; }
+    .section-label {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+    .section-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem; font-weight: 700;
+      color: var(--accent); letter-spacing: 0.1em;
+    }
+    .section-line {
+      flex: 1; max-width: 40px;
+      height: 1px; background: var(--border);
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      line-height: 1.05; margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--muted2); font-size: 1rem;
+      max-width: 500px; line-height: 1.7;
+    }
+
+    /* ABOUT */
+    #about { background: var(--bg2); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .about-text p {
+      color: var(--muted2); line-height: 1.8;
+      margin-bottom: 1.2rem; font-size: 1.05rem;
+    }
+    .about-text p span { color: var(--text); font-weight: 500; }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .stat-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem; font-weight: 800;
+      color: var(--accent); line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-label { color: var(--muted2); font-size: 0.85rem; }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-box {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      aspect-ratio: 3/4;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-img-placeholder {
+      font-family: 'Syne', sans-serif;
+      font-size: 5rem; font-weight: 800;
+      color: rgba(200,245,66,0.15);
+      letter-spacing: -0.05em;
+    }
+    .about-img-badge {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      background: var(--accent); color: #000;
+      padding: 0.5rem 1rem; border-radius: 100px;
+      font-size: 0.8rem; font-weight: 700;
+    }
+
+    /* SKILLS */
+    #skills { background: var(--bg); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .skill-category {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .skill-category:hover {
+      border-color: rgba(200,245,66,0.3);
+      transform: translateY(-4px);
+    }
+    .skill-cat-icon {
+      width: 44px; height: 44px;
+      background: rgba(200,245,66,0.08);
+      border: 1px solid rgba(200,245,66,0.15);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 1.2rem;
+    }
+    .skill-cat-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      margin-bottom: 1rem; color: var(--text);
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--muted2);
+      padding: 0.3rem 0.8rem; border-radius: 100px;
+      font-size: 0.78rem; font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* PROJECTS */
+    #projects { background: var(--bg2); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(200,245,66,0.25);
+    }
+    .project-thumb {
+      height: 200px;
+      background: linear-gradient(135deg, var(--bg3), #1a1a1a);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem; font-weight: 800;
+      color: rgba(200,245,66,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .project-thumb::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 50%, var(--card));
+    }
+    .project-num {
+      position: absolute; top: 1rem; left: 1rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem; font-weight: 700;
+      color: var(--accent); letter-spacing: 0.1em;
+      z-index: 1;
+    }
+    .project-body { padding: 1.5rem; }
+    .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .project-tag {
+      font-size: 0.72rem; font-weight: 600;
+      color: var(--accent); letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .project-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem; font-weight: 700;
+      margin-bottom: 0.6rem; line-height: 1.3;
+    }
+    .project-desc { color: var(--muted2); font-size: 0.88rem; line-height: 1.6; }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      margin-top: 1.2rem;
+      color: var(--accent); font-size: 0.82rem; font-weight: 600;
+      text-decoration: none; letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: gap 0.2s;
+    }
+    .project-link:hover { gap: 0.7rem; }
+
+    /* CERTIFICATIONS */
+    #certifications { background: var(--bg); }
+    .certs-list { display: flex; flex-direction: column; gap: 1rem; }
+    .cert-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      display: flex; align-items: center;
+      gap: 1.5rem;
+      transition: border-color 0.3s, transform 0.2s;
+    }
+    .cert-item:hover {
+      border-color: rgba(200,245,66,0.25);
+      transform: translateX(6px);
+    }
+    .cert-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: rgba(200,245,66,0.06);
+      border: 1px solid rgba(200,245,66,0.15);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .cert-info { flex: 1; }
+    .cert-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+    .cert-issuer { color: var(--muted2); font-size: 0.85rem; }
+    .cert-year {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem; font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    /* CONTACT / FOOTER */
+    .contact-section {
+      background: var(--bg2);
+      padding: 6rem 3rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .contact-section h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800; letter-spacing: -0.04em;
+      line-height: 1; margin-bottom: 1rem;
+    }
+    .contact-section h2 .accent { color: var(--accent); }
+    .contact-section p {
+      color: var(--muted2); max-width: 420px;
+      margin: 0 auto 2.5rem; line-height: 1.7;
+    }
+    .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1rem;
+      color: var(--accent);
+    }
+    .footer-copy { color: var(--muted); font-size: 0.82rem; }
+
+    /* FADE IN ANIMATION */
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 0 1.5rem 4rem; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-wrap { display: none; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+      .contact-section { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">FM</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certs</a></li>
+    </ul>
+    <a href="mailto:firoze747@gmail.com" class="nav-cta">Get in Touch</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-number">FM</div>
+    <div class="hero-tag">Open to Analytics & Supply Chain Roles</div>
+    <h1>
+      Md Firoze<br>
+      <em>Mehedi</em><br>
+      <span class="accent">—Analytics & Supply Chain</span>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-desc">
+        A graduate research assistant and <span>Logistics Systems Engineering</span> student, using analytics, forecasting, and optimization to improve supply chain and operations performance.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#about" class="btn-ghost">About Me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Python &amp; R</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> SQL &amp; Power BI</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Demand Forecasting</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Stochastic Modeling</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Supply Chain Analytics</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Continuous Improvement</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Python &amp; R</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> SQL &amp; Power BI</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Demand Forecasting</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Stochastic Modeling</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Supply Chain Analytics</span>
+      <span class="ticker-item"><span class="ticker-dot">✦</span> Continuous Improvement</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label fade-in">
+      <span class="section-num">001</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <h2 class="section-title">About Me</h2>
+        <p>Hi, I'm <span>Md Firoze Mehedi</span> — a graduate research assistant and Master of Science student in Logistics Systems Engineering at Bowling Green State University, with a background in Computer Science &amp; Engineering.</p>
+        <p>I work at the intersection of analytics, supply chain, and operations, using Python, R, SQL, and forecasting models to support data-driven decisions in manufacturing and logistics environments.</p>
+        <p>My experience spans research, data analysis, and industry roles in e-commerce analytics, digital marketing, and manufacturing operations, and I'm focused on building a career in <span>supply chain analytics, digital transformation, and continuous improvement</span>.</p>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-num" data-target="6">0</div>
+            <div class="stat-label">Research &amp; Analytics Projects</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" data-target="1">0</div>
+            <div class="stat-label">Professional Certifications</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" data-target="4">0</div>
+            <div class="stat-label">Years of Experience</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" data-target="20">0</div>
+            <div class="stat-label">Analytics &amp; Supply Chain Skills</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-img-wrap fade-in">
+        <div class="about-img-box">
+          <div class="about-img-placeholder">FM</div>
+          <div class="about-img-badge">📍 Bowling Green, OH</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label fade-in">
+      <span class="section-num">002</span>
+      <div class="section-line"></div>
+    </div>
+    <h2 class="section-title fade-in">Skills &amp; Tools</h2>
+    <p class="section-sub fade-in">Analytics, supply chain, and continuous improvement skills I use and continue to develop.</p>
+    <div class="skills-grid" style="margin-top:2.5rem;">
+      <div class="skill-category fade-in">
+        <div class="skill-cat-icon">📊</div>
+        <div class="skill-cat-title">Analytics &amp; Programming</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">R</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Excel (Advanced)</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Looker Studio</span>
+          <span class="skill-tag">Demand Forecasting</span>
+          <span class="skill-tag">Stochastic Modeling</span>
+        </div>
+      </div>
+      <div class="skill-category fade-in">
+        <div class="skill-cat-icon">🚚</div>
+        <div class="skill-cat-title">Supply Chain &amp; Logistics</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Inventory Analysis</span>
+          <span class="skill-tag">EOQ &amp; S&amp;OP</span>
+          <span class="skill-tag">Lead Time Management</span>
+          <span class="skill-tag">KPI Analysis</span>
+          <span class="skill-tag">Warehouse Operations</span>
+          <span class="skill-tag">SAP (Basics)</span>
+        </div>
+      </div>
+      <div class="skill-category fade-in">
+        <div class="skill-cat-icon">🛠️</div>
+        <div class="skill-cat-title">Tools &amp; Engineering</div>
+        <div class="skill-tags">
+          <span class="skill-tag">AutoCAD</span>
+          <span class="skill-tag">SolidWorks</span>
+          <span class="skill-tag">Material Handling</span>
+          <span class="skill-tag">Microsoft Office</span>
+          <span class="skill-tag">Google Analytics</span>
+        </div>
+      </div>
+      <div class="skill-category fade-in">
+        <div class="skill-cat-icon">♻️</div>
+        <div class="skill-cat-title">Continuous Improvement &amp; Leadership</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Lean Manufacturing</span>
+          <span class="skill-tag">Six Sigma Yellow Belt</span>
+          <span class="skill-tag">Process Improvement</span>
+          <span class="skill-tag">Student Leadership</span>
+          <span class="skill-tag">Stakeholder Communication</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label fade-in">
+      <span class="section-num">003</span>
+      <div class="section-line"></div>
+    </div>
+    <h2 class="section-title fade-in">Projects &amp; Research</h2>
+    <p class="section-sub fade-in">Selected analytics, supply chain, and optimization projects from my academic and professional work.</p>
+    <div class="projects-grid" style="margin-top:2.5rem;">
+      <div class="project-card fade-in">
+        <div class="project-thumb">
+          <span class="project-num">01</span>
+          P1
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Forecasting</span>
+            <span class="project-tag">Optimization</span>
+          </div>
+          <div class="project-title">Hybrid AI–Forecasting &amp; Stochastic Optimization</div>
+          <div class="project-desc">Built a hybrid ML + classical forecasting model and applied stochastic optimization to minimize inventory costs under demand uncertainty using a Walmart-inspired case study.</div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-thumb">
+          <span class="project-num">02</span>
+          P2
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag">AWS</span>
+            <span class="project-tag">MongoDB</span>
+            <span class="project-tag">Apache Kafka</span>
+          </div>
+          <div class="project-title">Healthcare Data Analytics Infrastructure</div>
+          <div class="project-desc">Designed an end-to-end cloud-based analytics system using AWS, MongoDB, and Apache Kafka for secure healthcare data management and operational efficiency.</div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-thumb">
+          <span class="project-num">03</span>
+          P3
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag">AGV</span>
+            <span class="project-tag">Warehouse Operations</span>
+          </div>
+          <div class="project-title">AGV Adoption in Warehouse Operations</div>
+          <div class="project-desc">Analyzed the impact of automated guided vehicles on warehouse safety, order picking efficiency, and human–robot collaboration in modern fulfillment environments.</div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="section-label fade-in">
+      <span class="section-num">004</span>
+      <div class="section-line"></div>
+    </div>
+    <h2 class="section-title fade-in">Certifications</h2>
+    <p class="section-sub fade-in">Key certifications and structured training that support my analytics and supply chain work.</p>
+    <div class="certs-list" style="margin-top:2.5rem;">
+      <div class="cert-item fade-in">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <div class="cert-name">Six Sigma Yellow Belt</div>
+          <div class="cert-issuer">Lean &amp; continuous improvement certification</div>
+        </div>
+        <div class="cert-year">2025</div>
+      </div>
+      <div class="cert-item fade-in">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <div class="cert-name">Lean Manufacturing &amp; Process Improvement</div>
+          <div class="cert-issuer">Academic &amp; professional coursework</div>
+        </div>
+        <div class="cert-year">2024</div>
+      </div>
+      <div class="cert-item fade-in">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-info">
+          <div class="cert-name">SAP (Basics) for Supply Chain</div>
+          <div class="cert-issuer">Foundational ERP &amp; logistics training</div>
+        </div>
+        <div class="cert-year">2023</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact-section">
+    <h2 class="fade-in">Let's <span class="accent">Connect</span></h2>
+    <p class="fade-in">Open to analytics, supply chain, and operations roles, internships, and research collaborations. Feel free to reach out!</p>
+    <div class="contact-links fade-in">
+      <a href="mailto:firoze747@gmail.com" class="btn-primary">✉ Send Email</a>
+      <a href="https://github.com/firoze747" target="_blank" class="btn-ghost">GitHub</a>
+      <a href="https://www.linkedin.com/in/firoze747" target="_blank" class="btn-ghost">LinkedIn</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">FM</div>
+    <div class="footer-copy">© 2026 Md Firoze Mehedi — firozemehedi.com</div>
+  </footer>
+
+  <script>
+    // Custom Cursor
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursorFollower');
+    let mx = 0, my = 0, fx = 0, fy = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+    function animFollower() {
+      fx += (mx - fx) * 0.12;
+      fy += (my - fy) * 0.12;
+      follower.style.left = fx + 'px';
+      follower.style.top = fy + 'px';
+      requestAnimationFrame(animFollower);
+    }
+    animFollower();
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+        follower.style.width = '60px';
+        follower.style.height = '60px';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+        follower.style.width = '36px';
+        follower.style.height = '36px';
+      });
+    });
+
+    // Fade In on Scroll
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Counter Animation
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target);
+      let current = 0;
+      const step = target / 40;
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = Math.floor(current) + '+';
+      }, 40);
+    }
+    const statObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          document.querySelectorAll('[data-target]').forEach(animateCounter);
+          statObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    const statsSection = document.querySelector('.about-stats');
+    if (statsSection) statObserver.observe(statsSection);
+  </script>
+</body>
+</html>
